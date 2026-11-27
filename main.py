@@ -22,9 +22,18 @@ This is that stone. Keep it, or set it down. Either way, it was yours to hold fo
 
 
 def main() -> None:
+    # Validate the entry text before writing: it must be a non-empty
+    # thank-you within the 1–1000 character limit (Unicode code points).
+    if not 1 <= len(TEXT) <= 1000:
+        raise ValueError(
+            f"entry text must be 1–1000 characters, got {len(TEXT)}"
+        )
+    if not TEXT.strip():
+        raise ValueError("entry text must not be only whitespace")
     out_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "entry.txt").write_text(TEXT, encoding="utf-8")
+    print(f"wrote entry.txt ({len(TEXT)} characters)")
 
 
 if __name__ == "__main__":
